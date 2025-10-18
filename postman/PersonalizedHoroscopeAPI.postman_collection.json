@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Personalized Horoscope API",
+    "_postman_id": "f7f8c0e8-1234-4d1b-8b0c-aaaa1111bbbb",
+    "description": "Collection to test auth and horoscope endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/auth/signup", "host": ["{{baseUrl}}"], "path": ["api", "auth", "signup"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Yash Agarwal\",\n  \"email\": \"yash@example.com\",\n  \"password\": \"Passw0rd!\",\n  \"birthdate\": \"1998-04-15\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "try {",
+              "  const json = pm.response.json();",
+              "  if (json && json.token) {",
+              "    pm.environment.set('token', json.token);",
+              "  }",
+              "} catch (e) { /* ignore */ }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"yash@example.com\",\n  \"password\": \"Passw0rd!\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Horoscope - Today",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/horoscope/today", "host": ["{{baseUrl}}"], "path": ["api", "horoscope", "today"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Horoscope - History (7 days)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/horoscope/history", "host": ["{{baseUrl}}"], "path": ["api", "horoscope", "history"] }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "token", "value": "" }
+  ]
+}
